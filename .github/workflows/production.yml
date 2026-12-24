@@ -60,23 +60,3 @@ jobs:
             BASE_PATH=/fuksilaite/
             GIT_SHA=${{ github.sha }}
             NODE_ENV=production
-
-  notify:
-    runs-on: ubuntu-latest
-    needs: [test, build]
-    if: always()
-    steps:
-      - name: Notify failed
-        uses:  UniversityOfHelsinkiCS/slackbot-action@v1.4.2
-        if: (needs.test.result != 'success' || needs.build.result != 'success')
-        with:
-          webhook-url: ${{ secrets.WEBHOOK_URL }}
-          message-type: test-failure
-      - name: Notify success
-        uses:  UniversityOfHelsinkiCS/slackbot-action@v1.4.2
-        if: (needs.test.result == 'success' || needs.build.result == 'success')
-        with:
-          webhook-url: ${{ secrets.WEBHOOK_URL }}
-          message-type: deployment
-          deployment-target: production
-          softa-url: https://study.cs.helsinki.fi/fuksilaite/
